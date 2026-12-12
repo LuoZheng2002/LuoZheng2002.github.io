@@ -181,8 +181,10 @@ MDX reserves `<` and `{` for markup and expressions. Escape literal characters a
 
 The workflow in `.github/workflows/deploy.yml` checks and builds pull requests. On pushes to `main`, or a manual workflow run, it also deploys the generated `dist/` directory.
 
-In the repository's **Settings → Pages → Build and deployment**, select **GitHub Actions** as the source before deploying this migration. The previous Jekyll branch build cannot build Astro. The custom domain is preserved in `public/CNAME` and `astro.config.mjs`.
+In the repository's **Settings → Pages → Build and deployment**, select **GitHub Actions** as the source before deploying this migration. The previous Jekyll branch build cannot build Astro.
+
+Under **Settings → Pages → Custom domain**, enter `zhengluo-ai.com` and click **Save**. GitHub Actions publishing ignores `CNAME` files, so the retained `public/CNAME` does not configure the domain. The `site` value in `astro.config.mjs` configures Astro's site URL; the domain must also be saved in GitHub Pages settings. Wait for the DNS check to succeed, then enable **Enforce HTTPS** when available. See [GitHub's custom domain instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
 
 Install dependencies once on a machine with npm registry access and commit the generated `package-lock.json` with the migration. The workflow uses `npm ci` when that lockfile exists, and falls back to `npm install` while it is absent.
 
-The migration environment could not reach the npm registry (`EAI_AGAIN`), so no lockfile or Astro build could be generated there. Source-level checks and a migration comparison were run; run the full checks above after installation before deploying.
+The initial migration environment could not reach the npm registry (`EAI_AGAIN`). Dependencies have since been installed, and the Astro checks, static build, site verification, and GitHub Actions deployment have passed.
