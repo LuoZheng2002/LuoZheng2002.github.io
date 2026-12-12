@@ -18,7 +18,7 @@ LEGACY_SECTIONS = [
     'short_term_research_plan', 'transcripts', 'zelda_game',
 ]
 HOME_IDS = [
-    'top', 'research', 'publications', 'projects', 'hobbies',
+    'top', 'research', 'publications', 'news', 'projects', 'hobbies',
     'transcripts', 'skills', 'research-continued', 'piano-sheets',
 ]
 
@@ -68,9 +68,10 @@ dist = ROOT / 'dist'
 assert (dist / 'index.html').is_file(), 'Run npm run build before verifying the generated site.'
 for section in LEGACY_SECTIONS:
     assert (dist / section / 'index.html').is_file(), f'Missing legacy route: /{section}/'
-assert (dist / 'proposal/index2.html').is_file(), 'Missing legacy proposal route'
+proposal = dist / 'proposal/index2.html'
+assert proposal.is_file() or (proposal / 'index.html').is_file(), 'Missing legacy proposal route'
 
-pages = {file: Page(file.read_text()) for file in dist.rglob('*.html')}
+pages = {file: Page(file.read_text()) for file in dist.rglob('*.html') if file.is_file()}
 for file, page in pages.items():
     duplicates = [value for value, count in Counter(page.ids).items() if count > 1]
     assert not duplicates, f'{file}: duplicate IDs {duplicates}'

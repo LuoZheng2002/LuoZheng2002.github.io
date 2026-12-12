@@ -1,0 +1,43 @@
+---
+interface Props {
+  title: string;
+  date: string;
+  fontSize?: string;
+  titleSize?: string;
+}
+const { title, date, fontSize, titleSize } = Astro.props;
+const dateLabel = new Intl.DateTimeFormat('en-US', {
+  month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
+}).format(new Date(`${date}T00:00:00Z`));
+---
+<article class="news-item" style={{ fontSize }}>
+  <header class="news-header">
+    <h3 style={{ fontSize: titleSize }}>{title}</h3>
+    <time datetime={date}>{dateLabel}</time>
+  </header>
+  <div class="news-body"><slot /></div>
+</article>
+
+<style>
+  .news-item {
+    padding: 18px;
+    border: 1px solid var(--line);
+    background: #fff;
+  }
+  .news-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  h3 { margin: 0; font-size: 1.25rem; }
+  time {
+    justify-self: end;
+    color: var(--muted);
+    font-size: .85rem;
+    white-space: nowrap;
+  }
+  .news-body :global(img) { display: block; }
+  .news-body > :global(:last-child) { margin-bottom: 0; }
+</style>

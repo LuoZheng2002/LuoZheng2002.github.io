@@ -5,12 +5,13 @@ interface Props {
   width?: string;
   fontSize?: string;
   titleSize?: string;
-  variant?: 'text' | 'papers' | 'projects' | 'resources' | 'skills';
+  variant?: 'text' | 'papers' | 'news' | 'projects' | 'resources' | 'skills';
 }
 const { id, title, width, fontSize, titleSize, variant = 'text' } = Astro.props;
 const classes = {
   text: 'section-intro',
   papers: 'paper-list',
+  news: 'project-list',
   projects: 'project-list',
   resources: 'resource-list',
   skills: 'skills',

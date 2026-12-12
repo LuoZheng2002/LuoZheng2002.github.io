@@ -33,6 +33,7 @@ npm run verify
 | Research continuation at the bottom | `src/content/home/research-continued.mdx` |
 | Publication order | `src/content/home/publications.mdx` |
 | Individual publications | `src/content/publications/` |
+| News order / individual entries | `src/content/home/news.mdx` / `src/content/news/` |
 | Project order / hobby order | `src/content/home/projects.mdx` / `src/content/home/hobbies.mdx` |
 | Individual projects / hobbies | `src/content/projects/` / `src/content/hobbies/` |
 | Skills / transcript links | `src/content/home/skills.mdx` / `src/content/home/transcripts.mdx` |
@@ -100,6 +101,7 @@ Use YouTube **embed** URLs (`https://www.youtube.com/embed/VIDEO_ID`), rather th
 | --- | --- |
 | `Section` | `id`, `title`, `width`, `fontSize`, `titleSize`, `variant` |
 | `Project` | `title`, `fontSize`, `titleSize` |
+| `NewsItem` | `title`, `date` (`YYYY-MM-DD`), `fontSize`, `titleSize` |
 | `Publication` | Existing metadata fields, plus `imageWidth`, `fontSize`, `titleSize` |
 | `Video` | `src`, `title`, `width`, `height`, `aspectRatio`, `caption` |
 | `Image` | `src`, `alt`, `width`, `height`, `fit`, `caption` |
@@ -109,7 +111,9 @@ Use YouTube **embed** URLs (`https://www.youtube.com/embed/VIDEO_ID`), rather th
 | `Download` | `href`; put the link's label between the tags |
 | `SkillGroup` | `title`, `items` |
 
-`Section` variants are `text` (default), `papers`, `projects`, `resources`, and `skills`. These choose the existing layout for the section's contents. `fontSize` controls body text; `titleSize` controls the component's heading.
+`Section` variants are `text` (default), `papers`, `news`, `projects`, `resources`, and `skills`. These choose the existing layout for the section's contents. `fontSize` controls body text; `titleSize` controls the component's heading.
+
+To add news, copy `src/content/news/spinning-apples.mdx`, edit its title, date, media, and paragraphs, then import it and add its tag in `src/content/home/news.mdx`. Dates such as `date="2026-12-11"` are displayed as “Dec 11, 2026” at the top right of each block.
 
 The migrated videos retain the existing default maximum width of half the viewport. Set an explicit `width` to override that limit, including `width="100%"` for the full available width.
 
