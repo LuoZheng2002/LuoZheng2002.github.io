@@ -1,0 +1,25 @@
+---
+interface Props {
+  src: string;
+  title: string;
+  width?: string;
+  height?: string;
+  aspectRatio?: string;
+  caption?: string;
+}
+const { src, title, width, height, aspectRatio = '16 / 9', caption } = Astro.props;
+const style = {
+  width: width ?? '100%',
+  maxWidth: width ? '100%' : '50vw',
+  height,
+  aspectRatio,
+};
+---
+{caption ? (
+  <div>
+    <iframe class="media-frame" src={src} title={title} style={style} loading="lazy" allowfullscreen></iframe>
+    <p class="muted">{caption}</p>
+  </div>
+) : (
+  <iframe class="media-frame" src={src} title={title} style={style} loading="lazy" allowfullscreen></iframe>
+)}

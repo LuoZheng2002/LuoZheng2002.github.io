@@ -1,0 +1,8 @@
+---
+interface Props { title: string; fontSize?: string; titleSize?: string; }
+const { title, fontSize, titleSize } = Astro.props;
+---
+<article class="project" style={{ fontSize }}>
+  <h3 style={{ fontSize: titleSize }}>{title}</h3>
+  <slot />
+</article>

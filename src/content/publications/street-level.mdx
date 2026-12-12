@@ -1,0 +1,26 @@
+import Publication from "../../components/Publication.astro";
+import Abstract from "../../components/Abstract.astro";
+
+<Publication
+  title="Street-Level Competitive Ride-Hailing with Fixed-Rival Defensive PSRO"
+  status="Submitted - AAAI 2027"
+  thumbnail="/papers/street_level_image.png"
+  thumbnailAlt="Thumbnail image for street level"
+  detailAlt="Detail image for street level"
+  paper="/papers/street_level.pdf"
+  role="First Author"
+>
+
+<Abstract>
+
+Competitive ride-hailing has typically been modeled at the zone level, where fleet decisions are optimized over coarse spatial aggregates. We study whether moving to street-level, per-vehicle competition changes the practical learning problem enough to justify a different modeling stack. We introduce a SUMO-backed street-level competitive ride-hailing framework calibrated with NYC TLC trip records, then evaluate three policy layers: a fixed-rule greedy baseline, a feature-engineered street-level controller, and exploratory U-Net / hybrid residual extensions that test whether learned local corrections can improve the structured controller. We also propose Fixed-Rival Defensive Policy-Space Response Oracles (FRDF-PSRO), a fixed-rival PSRO-style protocol that reweights opponent mixtures toward strategically difficult rival variants. In Manhattan-scale simulations, the street-level feature-engineered controller outperforms the tested zone-level baselines and improves over the tested fixed-price greedy baseline, while FRDF-PSRO improves the selected fixed-rival robustness objective relative to fixed-rival standard PSRO. These robustness gains are scenario-dependent and do not imply universal dominance in direct comparison against the strongest standard-PSRO anchor. The residual study is correspondingly exploratory: some small gains are possible, but they are sensitive to architecture and optimization regime. Overall, the results support street-level competitive simulation and structured street-level control as useful tools for studying strategic ride-hailing behavior.
+
+</Abstract>
+
+<h4>Project description</h4>
+
+**Street-Level Competitive Ride-Hailing with Fixed-Rival Defensive PSRO** studies competitive fleet management at **street-level resolution** rather than coarse zone level. The paper introduces a **SUMO-backed competitive ride-hailing simulator** calibrated with NYC TLC and OpenStreetMap data, evaluates structured and residual policy designs, and proposes **Fixed-Rival Defensive PSRO** for robustness against strategically difficult rivals.
+
+I am the **first author** of this **AAAI 2027 submission**. I developed the simulation framework, designed street-level controller features for relocation, pricing, and service decisions, implemented Manhattan-scale evaluation pipelines, and proposed the **FRDF-PSRO** protocol for robust multi-agent decision-making under competitive pressure.
+
+</Publication>

@@ -1,0 +1,28 @@
+import Publication from "../../components/Publication.astro";
+import Abstract from "../../components/Abstract.astro";
+
+<Publication
+  title="Lost in Execution: On the Multilingual Robustness of Tool Calling in Large Language Models"
+  status="Published - ACL 2026"
+  thumbnail="/papers/lost_in_execution_image.png"
+  thumbnailAlt="Thumbnail image for lost in execution"
+  detailAlt="Detail image for lost in execution"
+  paper="/papers/lost_in_execution.pdf"
+  role="First Author"
+  venue="https://aclanthology.org/2026.acl-long.2039/"
+  venueLabel="Venue page"
+>
+
+<Abstract>
+
+Large Language Models (LLMs) are increasingly deployed as agents that invoke external tools through structured function calls. While recent work reports strong tool-calling performance under standard English-centric evaluations, the robustness of tool calling under multilingual user interactions remains underexplored. In this work, we introduce MLCL, a diagnostic benchmark, and conduct a systematic evaluation of multilingual tool calling across Chinese, Hindi, and the low-resource language Igbo. Through fine-grained error analysis, we show that many failures occur despite correct intent understanding and tool selection. We identify parameter value language mismatch as a dominant failure mode, where models generate semantically appropriate parameter values in the user’s language, violating language-invariant execution conventions. We further evaluate several inference-time system strategies and find that while these strategies substantially reduce language-induced execution errors, none of them can fully recover English-level performance.
+
+</Abstract>
+
+<h4>Project description</h4>
+
+**Lost in Execution** studies **multilingual robustness** in LLM tool calling. The paper introduces **MLCL**, a diagnostic benchmark across English, Chinese, Hindi, and Igbo, and shows that models may understand intent and select the right tool but still fail because parameter values are not executable. The key failure mode is **parameter-value language mismatch**, where semantically correct non-English arguments violate tool-interface conventions.
+
+I am the **first author** of this **ACL 2026** paper. I built the benchmark, designed the **fine-grained error taxonomy**, analyzed failures across intent, tool selection, parameter extraction, and execution mismatch, and evaluated mitigation strategies. This project highlighted my ability to connect benchmark design with practical agent reliability.
+
+</Publication>

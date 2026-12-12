@@ -1,0 +1,22 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  width?: string;
+  fontSize?: string;
+  titleSize?: string;
+  variant?: 'text' | 'papers' | 'projects' | 'resources' | 'skills';
+}
+const { id, title, width, fontSize, titleSize, variant = 'text' } = Astro.props;
+const classes = {
+  text: 'section-intro',
+  papers: 'paper-list',
+  projects: 'project-list',
+  resources: 'resource-list',
+  skills: 'skills',
+};
+---
+<section class="section" id={id} aria-labelledby={`${id}-heading`}>
+  <h2 class="section-heading" id={`${id}-heading`} style={{ fontSize: titleSize }}>{title}</h2>
+  <div class={classes[variant]} style={{ maxWidth: width, fontSize }}><slot /></div>
+</section>

@@ -1,0 +1,16 @@
+---
+import SiteLayout from './SiteLayout.astro';
+interface Props {
+  title?: string;
+  frontmatter?: { title?: string; placeholder?: boolean };
+}
+const title = Astro.props.title ?? Astro.props.frontmatter?.title ?? 'Zheng Luo';
+---
+<SiteLayout title={`${title} | Zheng Luo`}>
+  <main class="subpage" id="top">
+    <div class="subpage-inner">
+      <p class="back-link"><a class="back-button" href="/">Back to home</a></p>
+      <div class:list={{ "placeholder-page": Astro.props.frontmatter?.placeholder }}><slot /></div>
+    </div>
+  </main>
+</SiteLayout>

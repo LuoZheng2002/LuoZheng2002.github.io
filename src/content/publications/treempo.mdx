@@ -1,0 +1,26 @@
+import Publication from "../../components/Publication.astro";
+import Abstract from "../../components/Abstract.astro";
+
+<Publication
+  title="TreeMPO: Fine-Grained Credit Assignment for LLM Training via Token-Level Trajectory Branching"
+  status="Manuscript"
+  thumbnail="/papers/treempo_image.png"
+  thumbnailAlt="Thumbnail image for treempo"
+  detailAlt="Detail image for treempo"
+  paper="/papers/treempo.pdf"
+  role="First Author"
+>
+
+<Abstract>
+
+We present TreeMPO, a reference-policy-free framework for fine-grained credit assignment in large language model training. Rather than assigning a single scalar reward to an entire reasoning trajectory, TreeMPO constructs a rollout tree, estimates segment-level contribution from mixed-success leaves, and converts these estimates into segment-resolved token-level advantages. The method targets mathematical reasoning while remaining compatible with tool-calling traces that interleave natural-language reasoning, fenced Python calls, tool responses, and final boxed answers. Compared with methods such as TEMPO that exploit shared prefixes among sampled trajectories, TreeMPO actively creates new continuations through guided token-level branching, concentrating exploration at structurally useful and model-plausible decision points. Compared with TreeRPO-style tree credit assignment based on empirical outcome comparisons, TreeMPO uses a probabilistic MAP estimator that estimates signed segment contribution before producing token-level advantages. Experiments use a resource-efficient split pipeline that rolls out from the base policy, generates advantage-weighted training data, fine-tunes LoRA adapters, and validates checkpoint snapshots. Results show consistent but modest validation gains across several model families, stronger gains in some tool-calling-compatible settings, and mixed transfer to broader held-out tests.
+
+</Abstract>
+
+<h4>Project description</h4>
+
+**TreeMPO** studies **fine-grained credit assignment** for long LLM reasoning trajectories. Instead of assigning one reward to an entire response, it branches token-level trajectories, estimates **segment-level contribution** from mixed-success descendants, and converts the evidence into token-level advantages for LoRA/RL fine-tuning. The method supports mathematical reasoning and **tool-calling traces**, with consistent validation gains across several model families.
+
+I am the **first author** of this manuscript in preparation. I designed the core TreeMPO algorithm, including the **token-level branching strategy**, contribution model, and advantage-generation pipeline, and built the full system for rollout collection, trajectory-tree construction, LoRA fine-tuning, and checkpoint validation under constrained GPU resources.
+
+</Publication>

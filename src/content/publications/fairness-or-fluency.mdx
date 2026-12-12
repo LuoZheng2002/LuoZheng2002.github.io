@@ -1,0 +1,25 @@
+import Publication from "../../components/Publication.astro";
+import Abstract from "../../components/Abstract.astro";
+
+<Publication
+  title="Fairness or Fluency? An Investigation into Language Bias of Pairwise LLM-as-a-Judge"
+  status="Submitted - NeurIPS 2026 Workshop JUDGe"
+  thumbnail="/papers/fairness_or_fluency_image.png"
+  thumbnailAlt="Thumbnail image for fairness or fluency"
+  detailAlt="Detail image for fairness or fluency"
+  paper="/papers/fairness_or_fluency.pdf"
+>
+
+<Abstract>
+
+Recent advances in Large Language Models (LLMs) have incentivized the development of LLM-as-a-judge, an application of LLMs where they are used as judges to decide the quality of a certain piece of text given a certain context. However, previous studies have demonstrated that LLM-as-a-judge can be biased towards different aspects of the judged texts, which often do not align with human preference. One of the identified biases is language bias, which indicates that the decision of LLM-as-a-judge can differ based on the language of the judged texts. In this paper, we study two types of language bias in pairwise LLM-as-a-judge: (1) performance disparity between languages when the judge is prompted to compare options from the same language, and (2) bias towards options written in major languages when the judge is prompted to compare options of two different languages. We found that for same-language judging, there exist significant performance disparities across language families, with European languages consistently outperforming African languages, and this bias is more pronounced in culturally-related subjects. For inter-language judging, we observe that most models favor English answers, and that this preference is influenced more by answer language than question language. Finally, we investigate whether language bias is in fact caused by low-perplexity bias, a previously identified bias of LLM-as-a-judge, and we found that while perplexity is slightly correlated with language bias, language bias cannot be fully explained by perplexity only.
+
+</Abstract>
+
+<h4>Project description</h4>
+
+**Fairness or Fluency?** studies **language bias** in pairwise LLM-as-a-judge evaluation. The paper finds performance disparities across language families and shows that many models prefer English answers in cross-language comparisons. It further tests whether this bias is explained by answer perplexity, finding that perplexity is correlated with bias but **does not fully explain language preference**.
+
+I contributed to this **NeurIPS 2026 Workshop JUDGe submission** as a co-author. My role focused on designing and implementing experiments that relate judge preference to answer perplexity, using **regression-based analysis** to separate language identity from fluency effects, and improving perplexity collection for more reliable multilingual evaluation.
+
+</Publication>

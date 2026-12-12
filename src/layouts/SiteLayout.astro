@@ -1,0 +1,39 @@
+---
+import '../styles/site.css';
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = 'Zheng Luo',
+  description = 'Explicit and Explainable AI Enthusiast',
+} = Astro.props;
+const navigation = [
+  ['research', 'Research'],
+  ['publications', 'Publications'],
+  ['projects', 'Projects'],
+  ['hobbies', 'Hobbies'],
+  ['skills', 'Skills'],
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <div class="site-nav-inner">
+        <a class="brand" href="/#top">Zheng Luo</a>
+        <ul class="site-nav-links">
+          {navigation.map(([id, label]) => <li><a href={`/#${id}`}>{label}</a></li>)}
+        </ul>
+      </div>
+    </nav>
+    <slot />
+    <footer class="site-footer">© Zheng Luo · <a href="mailto:luozheng@usc.edu">Contact</a></footer>
+  </body>
+</html>

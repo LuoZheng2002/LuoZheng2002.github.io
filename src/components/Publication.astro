@@ -1,0 +1,39 @@
+---
+interface Props {
+  title: string;
+  status: string;
+  role?: string;
+  thumbnail: string;
+  thumbnailAlt: string;
+  detailAlt?: string;
+  paper: string;
+  venue?: string;
+  venueLabel?: string;
+  imageWidth?: string;
+  fontSize?: string;
+  titleSize?: string;
+}
+const {
+  title, status, role, thumbnail, thumbnailAlt, detailAlt = thumbnailAlt,
+  paper, venue, venueLabel = 'Venue page', imageWidth = '25vw', fontSize, titleSize,
+} = Astro.props;
+---
+<article class="paper" style={{ fontSize }}>
+  <img class="paper-thumb" src={thumbnail} alt={thumbnailAlt} />
+  <div>
+    <h3 class="paper-title" style={{ fontSize: titleSize }}>{title}</h3>
+    <span class="paper-status">{status}</span>
+    {role && <span class="paper-author-tag">{role}</span>}
+    <p class="paper-meta">
+      <a href={paper} download>Download paper</a>
+      {venue && <> · <a href={venue}>{venueLabel}</a></>}
+    </p>
+    <details>
+      <summary>Project description</summary>
+      <div class="paper-detail-content" style={{ '--paper-image-width': imageWidth }}>
+        <img class="detail-image" src={thumbnail} alt={detailAlt} />
+        <div class="paper-description"><slot /></div>
+      </div>
+    </details>
+  </div>
+</article>

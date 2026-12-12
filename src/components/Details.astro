@@ -1,0 +1,11 @@
+---
+interface Props { title: string; id?: string; boxed?: boolean; }
+const { title, id, boxed = false } = Astro.props;
+---
+{boxed ? (
+  <div class="resource-list" id={id}>
+    <details><summary>{title}</summary><slot /></details>
+  </div>
+) : (
+  <details id={id}><summary>{title}</summary><slot /></details>
+)}

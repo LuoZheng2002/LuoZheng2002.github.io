@@ -1,0 +1,32 @@
+import Project from "../../components/Project.astro";
+import Video from "../../components/Video.astro";
+import Image from "../../components/Image.astro";
+import MediaRow from "../../components/MediaRow.astro";
+
+<Project title="Personal Music Box Project">
+
+<MediaRow>
+
+<Video src="https://www.youtube.com/embed/2swCZ2V19NA" title="Appearance and Internals Display" caption="Appearance and Internals Display" />
+
+<Video src="https://www.youtube.com/embed/g1gPUi-Pj-o" title="Functionality Demo" caption="Functionality Demo" />
+
+</MediaRow>
+
+This is a personal project whose initial purpose was to be given to a girl I secretly liked, but the outcome beyond the project itself does not end well.
+
+It is a music box that can play music, emit beautiful lights, has a spinning part, and plays a weird sound effect after the power is fully turned off (yes, this is a feature I'm really proud of). The initial design involves planet gears that speed down the brushless motor and enable two platform rings to spin in opposite directions. However, I eventually found that the friction and noise caused by 3D printed and laser-cut gears were too much, so I had to give up the fancy plan and connect the crystal piano to the brushless motor directly.
+
+I got familiar with various skills through this project, including PCB milling, 3D printing and laser cutting.
+
+<MediaRow variant="images">
+
+<Image src="/gifs/milling.gif" alt="PCB milling process" />
+
+<Image src="/gifs/printing.gif" alt="3D printing process" />
+
+<Image src="/gifs/laser.gif" alt="Laser cutting process" />
+
+</MediaRow>
+
+</Project>

@@ -1,0 +1,5 @@
+---
+interface Props { variant?: 'videos' | 'images'; }
+const { variant = 'videos' } = Astro.props;
+---
+<div class={variant === 'images' ? 'gif-row' : 'media-row'}><slot /></div>

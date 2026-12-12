@@ -1,0 +1,25 @@
+import Publication from "../../components/Publication.astro";
+import Abstract from "../../components/Abstract.astro";
+
+<Publication
+  title="SkiLT: What Agent Reinforcement Learning Actually Learns from a Latent Skill Library"
+  status="Submitted - AAAI 2027"
+  thumbnail="/papers/latent_skill_image.png"
+  thumbnailAlt="Thumbnail image for latent skill"
+  detailAlt="Detail image for latent skill"
+  paper="/papers/latent_skill.pdf"
+>
+
+<Abstract>
+
+Retrieved skill libraries improve large language model agents, but rendering skills as text adds hundreds of prompt tokens at every decision step, and reinforcement learning pays that cost on every rollout. SkiLT asks whether the same conditioning survives full-actor, episode-reward RL in a compact latent form, and what such a library then contributes. A Composer initialized from the actor’s own base model compresses each of 44 SkillRL library entries into eight soft vectors, which are installed as retrievable vocabulary rows before the full actor is trained with GRPO. On the complete ALFWorld evaluation sets SkiLT reaches 90.0 valid-seen and 86.6 valid-unseen success against 87.9/79.9 for a released text-skill RL checkpoint under the same harness, with the skill section reduced from approximately 970 to approximately 140 tokens per step. That checkpoint was trained under a different recipe, so it anchors rather than controls the comparison, and a second SkiLT run reads 87.9/79.9, leaving the out-of-distribution margin unestablished. The mechanism study then revises the reading of this result. The installed rows were effectively frozen during the flagship run, with relative drift no greater than 2.4 times 10^-6: their activation-scale norms starved them under Adam and pushed nearly every update below the bfloat16 storage boundary. A 2x2 factorial isolates both failure modes, and a function-preserving repair restores row learning at RL scale. Yet substitutions drawn from the deployed bank or its empirical statistics, carrying no correct per-entry identity, are indistinguishable from it at the tests’ approximately plus-or-minus 7-point resolution, while removing the conditioning costs 21 points and retraining from an isotropic norm-matched bank does not recover. Compact latent conditioning therefore reaches text-skill RL performance under this harness, but we detect no contribution from code identity or per-entry distinctness, and the load-bearing property of the conditioning remains unidentified.
+
+</Abstract>
+
+<h4>Project description</h4>
+
+**SkiLT** studies whether retrieved text-skill libraries for LLM agents can be compressed into **compact latent skill tokens** during reinforcement learning. It reduces the skill section from roughly **970 tokens to 140 tokens per step** while maintaining performance comparable to text-skill RL checkpoints on ALFWorld. The mechanism analysis further shows that the actor may adapt around nearly fixed skill rows, complicating the interpretation of what latent skill conditioning actually contributes.
+
+I contributed to this **AAAI 2027 submission** as a co-author. My work included designing and implementing **latent-form skill compression**, integrating compact skill tokens into the GRPO workflow, evaluating against text-skill RL baselines, and helping analyze training dynamics to understand what agent RL actually learns from auxiliary skill memory.
+
+</Publication>

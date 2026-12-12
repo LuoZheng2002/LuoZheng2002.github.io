@@ -1,0 +1,9 @@
+---
+interface Props {
+  fontSize?: string;
+  align?: 'left' | 'center' | 'right' | 'justify';
+  width?: string;
+}
+const { fontSize, align, width } = Astro.props;
+---
+<div class="text-block" style={{ fontSize, textAlign: align, maxWidth: width }}><slot /></div>

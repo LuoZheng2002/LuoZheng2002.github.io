@@ -1,0 +1,27 @@
+import Publication from "../../components/Publication.astro";
+import Abstract from "../../components/Abstract.astro";
+
+<Publication
+  title="When Simulation Lies: A Sim-to-Real Benchmark and Domain-Randomized RL Recipe for Tool-Use Agents"
+  status="Published - NeurIPS 2026 Evaluations and Datasets Track, poster"
+  thumbnail="/papers/sim_2_real_image.png"
+  thumbnailAlt="Thumbnail image for sim 2 real"
+  detailAlt="Detail image for sim 2 real"
+  paper="/papers/sim_2_real.pdf"
+  venue="https://arxiv.org/abs/2605.11928"
+  venueLabel="arXiv page"
+>
+
+<Abstract>
+
+Tool-use language agents are evaluated on benchmarks that assume clean inputs, unambiguous tool registries, and reliable APIs. Real deployments violate all these assumptions: user typos propagate into hallucinated tool names, a misconfigured request timeout can stall an agent indefinitely, and duplicate tool names across servers can freeze an SDK. We study these failures as a sim-to-real gap in the tool-use partially observable Markov decision process (POMDP), where deployment noise enters through the observation, action space, reward-relevant metadata, or transition dynamics. We introduce RobustBench-TC, a benchmark with 22 perturbation types organized by these four POMDP components, each grounded in a verified GitHub issue or documented tool-calling failure. Across 21 models from 1.5B to 32B parameters (including the closed-source o4-mini), the robustness profile is sharply uneven: observation perturbations reduce accuracy by less than 5%, while reward-relevant and transition perturbations reduce accuracy by roughly 40% and 30%, respectively; scale alone does not close these gaps. We then propose ToolRL-DR, a domain-randomization reinforcement learning (RL) recipe that trains a tool-use agent on perturbation-augmented trajectories spanning the three statically encodable POMDP components. On a 3B backbone, ToolRL-DR-Full retains roughly three-quarters of clean accuracy and reaches an aggregate perturbed accuracy comparable to open-source 14B function-calling baselines while substantially narrowing the gap to o4-mini. It closes approximately 27% of the transition gap despite never seeing transition perturbations in training, suggesting that RL on adversarial static tool-use inputs induces a more persistent retry policy that transfers to unseen runtime failures.
+
+</Abstract>
+
+<h4>Project description</h4>
+
+**When Simulation Lies / RobustBench-TC** frames tool-use robustness as a **sim-to-real problem**. It introduces a production-grounded benchmark with perturbations organized by POMDP components: observation, action space, reward-relevant metadata, and transition dynamics. Across 21 models, the study finds that reward-relevant and transition perturbations cause much larger failures than simple observation noise, and proposes **ToolRL-DR** to narrow robustness gaps through perturbation-augmented RL.
+
+I contributed to this **NeurIPS 2026 Evaluations and Datasets Track poster** as a co-author. My work included implementing user-query perturbations on ACEBench, supporting robustness experiments under deployment-like noise, and contributing to the analysis showing that **perturbation-augmented RL** can improve tool-use robustness beyond clean benchmark accuracy.
+
+</Publication>
